@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Кино подбор</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Кино подбор</h1>
+    <p>Напиши, как ты себя чувствуешь, и мы подберем для тебя фильмы!</p>
+
+    <form method="post">
+        <textarea id="message" name="message" rows="4" cols="50"
+              placeholder="Например: Сегодня у меня хорошее настроение, хочу посмотреть что-то веселое!"
+        required>{{user_text}}</textarea><br>
+        <button type="submit">Подобрать фильмы</button>
+    </form>
+
+    {% if mood_message %}
+    <div class="result">
+        <div class="mood-section">
+            <h3>Анализ настроения</h3>
+            <p class="mood-message">{{ mood_message }}</p>
+        </div>
+
+        {% if recommendation %}
+        <div class="recommendation-section">
+            <h3>🎬 Рекомендации</h3>
+            <p class="recommendation-intro">{{ recommendation }}</p>
+
+            <div class="movies-container">
+                {% for movie in movies %}
+                <div class="movie-card">
+                    <div class="movie-number">{{ movie.number }}</div>
+                    <div class="movie-content">
+                        <h4 class="movie-title">{{ movie.title }}</h4>
+                        <p class="movie-description">{{ movie.description }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Техническая информация (можно скрыть в продакшене) -->
+        {% if analysis_result %}
+        <details class="technical-details">
+            <summary>Техническая информация</summary>
+            <p>{{ analysis_result }}</p>
+            {% if generated_raw %}
+            <p>Сырой ответ: {{ generated_raw }}</p>
+            {% endif %}
+        </details>
+        {% endif %}
+    </div>
+    {% endif %}
+</body>
+</html>
